@@ -2203,3 +2203,6 @@ namespace platf::dxgi {
     return 0;
   }
 }  // namespace platf::dxgi
+
+// Veyra fork: the shared-texture capture backend reuses img_d3d_t and texture_lock_helper above.
+#include "display_veyra.cpp"

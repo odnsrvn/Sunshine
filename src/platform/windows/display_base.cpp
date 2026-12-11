@@ -1021,12 +1021,21 @@ namespace platf::dxgi {
 
 }  // namespace platf::dxgi
 
+namespace platf::dxgi {
+  std::shared_ptr<display_t> veyra_display(const ::video::config_t &config);  // display_veyra.cpp
+}
+
 namespace platf {
   /**
    * Pick a display adapter and capture method.
    * @param hwdevice_type enables possible use of hardware encoder
    */
   std::shared_ptr<display_t> display(mem_type_e hwdevice_type, const std::string &display_name, const video::config_t &config) {
+    // Veyra fork: capture = veyra streams Veyra's shared stereo frames (GPU encoders only).
+    if (config::video.capture == "veyra") {
+      return hwdevice_type == mem_type_e::dxgi ? dxgi::veyra_display(config) : nullptr;
+    }
+
     if (config::video.capture == "ddx" || config::video.capture.empty()) {
       if (hwdevice_type == mem_type_e::dxgi) {
         auto disp = std::make_shared<dxgi::display_ddup_vram_t>();
